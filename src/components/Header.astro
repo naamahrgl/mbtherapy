@@ -1,0 +1,23 @@
+---
+import Hamburger from './Hamburger.astro';
+import Navigation from './Navigation.astro';
+import { header, logo, langlink } from '../styles/styles';
+
+
+---
+<header class={header}>
+  <div class="flex w-full items-center justify-between lg:justify-start lg:flex-col gap-4">
+    
+    <div class={logo}>
+      <a href="/">
+        <img src="/logo.png" alt="Logo" class="w-50" />
+      </a>
+    </div>
+
+    <Hamburger />
+    <Navigation />
+
+  </div>
+</header>
+
+

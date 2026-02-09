@@ -1,17 +1,42 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import MediaGallery from '../components/Gallery'
+import GridWall from "../components/GridWall";
+import { homeMedia } from "../media/home";
+import { VideoModal } from "../components/Modal"
+import type { MediaItem } from "../components/GridWall";
+import { SectionItem, RoundButton } from "../components/ui";
+import { ContactForm } from "../components/ui";
+
+
+
+const { params } = Astro;
+const t = {
+title: 'Naama Ofir',
+	    aboutTitle: 'About',
+ 
+    video: "Video and Motion",
+        animation: "3D Animation",
+    photo: "Photography",
+    contact: 'Contact',
+    recommendations: 'Recommendations',
+    pageTitle: "Home",
+    heroTitle: "Naama Ofir",
+    subtitle: "Editor, Designer and Animator",
+
+        aboutButton: "Learn More",
+
+    servicesButton: "More info",
+
+  
+};
+
+const sections = ["hero","culture", "food", "graffiti",  "recs", "about","contact"];
 
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+
+<BaseLayout pageTitle={t.title}>
+  <MediaGallery items={homeMedia.items} client:visible />
+
+</BaseLayout>

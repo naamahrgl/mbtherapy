@@ -1,0 +1,42 @@
+---
+// src/components/Navigation.astro
+import { navlinks, navlinkItem } from "../styles/styles";
+
+interface Props {
+  overrideClass?: string;
+  containerClass?: string;
+}
+
+const { overrideClass, containerClass } = Astro.props;
+
+const container = containerClass ?? navlinks;
+const linkClass = overrideClass ?? navlinkItem;
+
+const t = {
+    home: 'בית',
+    about: 'אודות',
+ 
+    massage: "עיסוי רפואי",
+        orthopedic: "שיקום אורטופדי",
+    breathing: "טיפולי נשימה",
+    focusing: 'טיפול התמקדות',
+    contact: 'צרו קשר',
+
+};
+
+---
+
+<div id="navlinks" class={container} >
+      <a href=`/contact/` class={linkClass}>{t.contact}</a>
+
+  <a href=`/about/` class={linkClass}>{t.about}</a>
+    <a href=`/massage/` class={linkClass}>{t.massage}</a>
+  <a href=`/orthopedic/` class={linkClass}>{t.orthopedic}</a>
+    <a href=`/breathing/` class={linkClass}>{t.breathing}</a>
+    <a href=`/focusing/` class={linkClass}>{t.focusing}</a>
+
+      <a href=`/` class={linkClass}>{t.home}</a>
+
+
+</div>
+
